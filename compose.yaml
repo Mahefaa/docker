@@ -1,0 +1,22 @@
+services:
+  webapp1:
+    image: mahefaa/wddc:2.0
+    ports:
+      - "8085:3000"
+    volumes:
+      - vol1:/data/test
+    networks:
+      - net2
+    depends_on:
+      - webapp2
+  webapp2:
+    image: mahefaa/wddc:2.0
+    ports:
+      - "8086:3000"
+    networks:
+      - net2
+networks:
+  net2:
+    driver: bridge
+volumes:
+  vol1:
