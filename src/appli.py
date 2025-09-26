@@ -7,9 +7,10 @@ app = Flask(__name__)
 def hello():
     conn = psycopg2.connect(
         host=os.getenv("DB_HOST", "localhost"),
-        database="mydb",
-        user="myuser",
-        password="mypassword"
+        database=os.getenv("POSTGRES_DB"),
+        user=os.getenv("POSTGRES_USER"),
+        password=os.getenv("POSTGRES_PASSWORD")
+        // inject env from docker secrets not .env
     )
     cur = conn.cursor()
     cur.execute("SELECT NOW();")
