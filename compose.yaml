@@ -15,6 +15,10 @@ services:
       - "8086:3000"
     networks:
       - net2
+  db:
+    image: postgres:17.5
+
+
 networks:
   net2:
     driver: bridge
