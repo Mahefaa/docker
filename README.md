@@ -1,20 +1,14 @@
-# Welcome to Docker
+A repo I used to learn Docker with Mister Tristan WINSTANTLEY.
+We have learnt about Dockerfile, networks, difference between VM and container, docker compose. I'll add docker secrets and env variables later
+env spec:
 
-This is a repo for new users getting started with Docker.
-
-You can try it out using the following command.
+```txt
+POSTGRES_DB="mydb"
+POSTGRES_USER="myuser"
+POSTGRES_PASSWORD="mypassword"
 ```
-docker run -d -p 8088:80 --name welcome-to-docker docker/welcome-to-docker
-```
-And open `http://localhost:8088` in your browser.
-
-# Building
-
-Maintainers should see [MAINTAINERS.md](MAINTAINERS.md).
-
 Build and run:
+```bash
+./run.sh your_env_file
 ```
-docker build -t welcome-to-docker . 
-docker run -d -p 8088:3000 --name welcome-to-docker welcome-to-docker
-```
-Open `http://localhost:8088` in your browser.
+Open `http://localhost:8086` in your browser.
